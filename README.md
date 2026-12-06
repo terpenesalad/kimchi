@@ -42,7 +42,7 @@ The feature set follows what people commonly say about self-care pet apps: they 
 
 ## Installing
 
-Download the APK from the [Releases](../../releases) page and open it on your phone. Android will ask you to allow installs from your browser or file manager the first time.
+Download [`apk/kimchi-1.0.0.apk`](apk/kimchi-1.0.0.apk?raw=1) on your phone and open it. Android will ask you to allow installs from your browser or file manager the first time.
 
 Requires Android 8.0 or newer.
 
