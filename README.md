@@ -24,6 +24,9 @@ A quiet, dark, minimal self-care app for Android. Check in with how you feel, ke
 - 7, 30 or 90 day views: average mood, check-ins, goal completion and entries.
 - Mood over time, mood by day of week, a 15-week consistency grid, per-goal completion, and which tags tend to come with better or worse days.
 
+**Widget**
+- A small home-screen widget with today's goal progress and your latest check-in. Tap to open the app.
+
 **Settings**
 - One optional daily reminder at a time you choose, skipped if you've already checked in.
 - Export a full JSON backup, restore from it, or export your journal as Markdown.

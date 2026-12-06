@@ -27,6 +27,9 @@ object Store {
     private val prettyJson = Json(json) { prettyPrint = true }
 
     private lateinit var dir: File
+
+    /** Called on the main thread after every change, e.g. to refresh the widget. */
+    var onChange: (() -> Unit)? = null
     private val writer = Executors.newSingleThreadExecutor()
     private val _data = MutableStateFlow(AppData())
     val data: StateFlow<AppData> = _data
@@ -54,6 +57,7 @@ object Store {
             tmp.writeText(text)
             tmp.renameTo(File(dir, FILE))
         }
+        onChange?.invoke()
     }
 
     fun newId(): String = UUID.randomUUID().toString()

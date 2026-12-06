@@ -10,6 +10,7 @@ import app.kimchi.data.Store
 import app.kimchi.reminders.Reminders
 import app.kimchi.ui.App
 import app.kimchi.ui.KimchiTheme
+import app.kimchi.widget.TodayWidget
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -19,11 +20,18 @@ class MainActivity : ComponentActivity() {
         )
         super.onCreate(savedInstanceState)
         Store.init(this)
+        val appContext = applicationContext
+        Store.onChange = { TodayWidget.refresh(appContext) }
         Reminders.ensureChannel(this)
         setContent {
             KimchiTheme {
                 App()
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        TodayWidget.refresh(applicationContext)
     }
 }

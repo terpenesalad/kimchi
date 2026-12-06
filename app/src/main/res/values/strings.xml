@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Kimchi</string>
+    <string name="widget_description">Today's goals and your latest check-in</string>
 </resources>
