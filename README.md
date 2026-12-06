@@ -2,6 +2,10 @@
 
 A quiet, dark, minimal self-care app for Android. Check in with how you feel, keep a few small daily goals, write, and breathe. No pet, no confetti, no account.
 
+<p>
+<img src="docs/today.png" width="24%"> <img src="docs/check-in.png" width="24%"> <img src="docs/insights.png" width="24%"> <img src="docs/journal.png" width="24%">
+</p>
+
 ## Features
 
 **Today**
