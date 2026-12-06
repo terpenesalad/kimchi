@@ -1,0 +1,52 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build release APK
+        env:
+          KEYSTORE_B64: ${{ secrets.KIMCHI_KEYSTORE_B64 }}
+          KIMCHI_KEYSTORE_PASSWORD: ${{ secrets.KIMCHI_KEYSTORE_PASSWORD }}
+          KIMCHI_KEY_ALIAS: ${{ secrets.KIMCHI_KEY_ALIAS }}
+          KIMCHI_KEY_PASSWORD: ${{ secrets.KIMCHI_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            export KIMCHI_KEYSTORE="$RUNNER_TEMP/release.jks"
+          fi
+          set -o pipefail
+          ./gradlew --no-daemon --stacktrace assembleRelease \
+            -Pkimchi.versionCode=${{ github.run_number }} 2>&1 | tee build.log
+
+      # Keep the latest build as a private draft release so it can be downloaded
+      # (and signed, if it wasn't signed here) without cluttering the public page.
+      - name: Upload build as draft release
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for id in $(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.draft and .name == "CI build") | .id'); do
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id"
+          done
+          files="build.log"
+          for f in app/build/outputs/apk/release/*.apk; do [ -f "$f" ] && files="$files $f"; done
+          gh release create "ci-${{ github.run_number }}" $files --draft --title "CI build" \
+            --notes "Automated build of ${GITHUB_SHA} (run ${{ github.run_number }})." --target "$GITHUB_SHA"
