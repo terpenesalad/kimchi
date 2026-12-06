@@ -99,7 +99,7 @@ fun InsightsScreen(data: AppData) {
         }
 
         // Weekday pattern
-        val byWeekday = DayOfWeek.entries.map { dow ->
+        val byWeekday = DayOfWeek.values().map { dow ->
             dow to checkIns.filter { LocalDate.parse(it.date).dayOfWeek == dow }.map { it.mood }
         }
         if (byWeekday.count { it.second.isNotEmpty() } >= 3) {

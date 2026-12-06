@@ -79,7 +79,7 @@ object Reminders {
             .build()
         try {
             NotificationManagerCompat.from(context).notify(NOTIFICATION_ID, n)
-        } catch (_: SecurityException) {
+        } catch (e: SecurityException) {
         }
     }
 }
