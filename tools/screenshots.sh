@@ -40,8 +40,8 @@ adb shell am start -W -n $PKG/app.kimchi.MainActivity >/dev/null
 
 shot 01-today 3
 scroll; shot 02-today-scrolled
-tap "Add another check-in" && shot 03-checkin
-tap "Okay"; tap "Calm"; shot 04-checkin-selected 1
+tap "Okay" && shot 03-checkin
+tap "Calm"; tap "Steady"; shot 04-checkin-selected 1
 back
 tap "Add goal" && shot 05-goal-editor; back
 tap "Journal" && shot 06-journal
