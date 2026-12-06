@@ -86,28 +86,28 @@ fun TodayScreen(data: AppData, date: LocalDate, onDateChange: (LocalDate) -> Uni
             .padding(bottom = 32.dp)
     ) {
         // Header
-        Row(Modifier.fillMaxWidth().padding(top = 20.dp), verticalAlignment = Alignment.Top) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    when {
-                        isToday -> "Today"
-                        date == today.minusDays(1) -> "Yesterday"
-                        else -> date.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.getDefault())
-                    },
-                    style = Type.display,
-                )
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    (if (isToday || date == today.minusDays(1)) date.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.getDefault()) + ", " else "") +
-                        date.format(dayMonth),
-                    style = Type.small,
-                )
-            }
+        Row(Modifier.fillMaxWidth().padding(top = 20.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                when {
+                    isToday -> "Today"
+                    date == today.minusDays(1) -> "Yesterday"
+                    else -> date.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.getDefault())
+                },
+                style = Type.display,
+                modifier = Modifier.weight(1f),
+            )
             IconButton(onClick = { nav.open(Page.SettingsPage) }) {
                 Icon(Icons.Outlined.Settings, contentDescription = "Settings", tint = K.muted, modifier = Modifier.size(22.dp))
             }
         }
-        Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                (if (isToday || date == today.minusDays(1)) date.dayOfWeek.getDisplayName(TextStyle.FULL, Locale.getDefault()) + ", " else "") +
+                    date.format(dayMonth),
+                style = Type.small,
+                modifier = Modifier.weight(1f),
+            )
+            if (!isToday) TextAction("Today", color = K.accent, onClick = { onDateChange(today) })
             IconButton(onClick = { onDateChange(date.minusDays(1)) }) {
                 Icon(Icons.AutoMirrored.Outlined.KeyboardArrowLeft, contentDescription = "Previous day", tint = K.muted)
             }
@@ -118,8 +118,6 @@ fun TodayScreen(data: AppData, date: LocalDate, onDateChange: (LocalDate) -> Uni
                     tint = if (isToday) K.line else K.muted,
                 )
             }
-            Spacer(Modifier.weight(1f))
-            if (!isToday) TextAction("Back to today", color = K.accent, onClick = { onDateChange(today) })
         }
 
         // Check-in

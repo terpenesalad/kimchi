@@ -3,6 +3,7 @@
 set -u
 PKG=app.kimchi.debug
 mkdir -p shots
+exec > >(tee shots/log.txt) 2>&1
 
 shot() { sleep "${2:-1.5}"; adb exec-out screencap -p > "shots/$1.png"; echo "shot $1"; }
 
@@ -31,7 +32,9 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 python3 tools/sample_data.py > /tmp/sample.json
 adb shell am start -W -n $PKG/app.kimchi.MainActivity >/dev/null; sleep 3
 adb shell am force-stop $PKG
-adb shell "run-as $PKG sh -c 'cat > files/kimchi.json'" < /tmp/sample.json
+adb push /tmp/sample.json /data/local/tmp/sample.json
+adb shell chmod 644 /data/local/tmp/sample.json
+adb shell run-as $PKG cp /data/local/tmp/sample.json files/kimchi.json
 adb shell run-as $PKG ls -la files
 adb shell am start -W -n $PKG/app.kimchi.MainActivity >/dev/null
 
